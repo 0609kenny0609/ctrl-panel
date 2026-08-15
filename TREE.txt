@@ -1,0 +1,16 @@
+ctrl-panel/
+├── AGENTS.md
+├── README.md
+├── codex/KICKOFF_PROMPT_JA.md
+├── docs/
+│   ├── 00_context/{chat-handoff.md,current-state.md}
+│   ├── architecture/{system-architecture.md,i2c-bus.md,module-boundaries.md}
+│   ├── decisions/ADR-0001-baseline-architecture.md
+│   ├── hardware/{bom.md,switch-module.md,analog-sensor-module.md,power-pump-module.md,plumbing.md,mechanical-layout.md}
+│   ├── software/{pi-software.md,mobile-app.md,data-model.md}
+│   ├── design/design-directions.md
+│   ├── safety.md
+│   └── roadmap.md
+├── hardware/{electrical,mechanical,plumbing,reference}/
+├── software/{pi,mobile}/
+└── tests/

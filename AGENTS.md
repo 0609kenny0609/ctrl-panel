@@ -1,0 +1,57 @@
+# AGENTS.md — CTRL/PANEL
+
+## Identity
+- Brand: `CTRL/PANEL`
+- Repo: `ctrl-panel`
+- Primary discussion/docs language: Japanese
+
+## Mission
+Build a modular, visually intentional small-scale control-panel platform. First target: indoor agave cultivation. Treat hardware, software, electrical, plumbing, UX, safety, and industrial design as first-class areas.
+
+## Read before work
+1. `README.md`
+2. `docs/00_context/chat-handoff.md`
+3. `docs/00_context/current-state.md`
+4. `docs/decisions/ADR-0001-baseline-architecture.md`
+5. relevant module docs
+
+Do not silently restart settled discussions. If changing a baseline decision, explain why and update/add an ADR.
+
+## Source of truth
+- Chat is input, not the source of truth.
+- Unknowns are `TBD`; do not guess.
+- Track part numbers/links in `docs/hardware/bom.md`.
+- Verify part-specific electrical claims against manufacturer datasheets before finalizing.
+
+## Baseline architecture
+- Raspberry Pi 4 central controller/server.
+- I²C is the main short-distance inter-module bus.
+- RJ45/CAT cable may be used as the physical I²C cable; this is NOT Ethernet.
+- I²C and 12V actuator power are separate.
+- Pi power and 12V actuator power are separate in v1.
+- AC100V grow light uses an enclosed smart plug; no exposed mains switching on DIY boards.
+- Digital I/O expansion: MCP23017.
+- 12V low-side driver: TBD62083APG-class DMOS sink array, subject to current/thermal verification.
+- Analog knobs/sensors use an I²C ADC.
+- Initial look: LAB/prototype, visible perfboard, enclosed human-interface modules.
+
+## Engineering priorities
+1. safety
+2. water/electronics separation
+3. understandable wiring
+4. debuggability
+5. modularity
+6. visual coherence
+7. extensibility
+8. component-count optimization
+
+## Hardware workflow
+For any hardware change: requirement → signal/power path → voltage/current assumptions → rating verification → BOM → wiring/pinout → risks → software contract.
+
+Always consider motor startup current, inductive clamping, package thermal limits, default OFF behavior, wire/connector rating, pump dry-run, leaks.
+
+## Software workflow
+Separate: drivers → HAL → devices → automation → persistence → API/UI. Hardware register details must not leak into high-level automation logic.
+
+## Safety rule
+Never design exposed AC100V switching on open perfboard in the watering system.
