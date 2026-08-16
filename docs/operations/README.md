@@ -4,4 +4,3 @@
 実施記録は`docs/software/`、秘密情報はrepository外の`.local/`へ分離する。
 
 - [`pi4-access.md`](pi4-access.md): Raspberry Pi 4への接続、IP探索、診断、復旧
-
