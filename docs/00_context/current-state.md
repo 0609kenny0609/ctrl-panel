@@ -1,6 +1,6 @@
 # Current State
-Status: `KICKOFF-REVIEWED`  
-Date: `2026-08-15`
+Status: `HARDWARE ORDERED / PI BRING-UP NEXT`
+Date: `2026-08-16`
 
 ## Frozen enough to proceed
 - CTRL/PANEL / ctrl-panel
@@ -9,30 +9,33 @@ Date: `2026-08-15`
 - 12V actuator power separate from I²C and Pi power
 - enclosed smart plug for AC100V light
 - MCP23017 for digital expansion
+- three MCP23017 devices: SWITCH `0x20`, ANALOG/SENSOR `0x21`, POWER/PUMP `0x22` candidate assignments
+- two AE-ADS1015 modules at candidate addresses `0x48` and `0x49`
+- four ON-OFF-ON toggles in a 2×4 matrix plus three direct event keys
+- measurement-only switched 3.3V soil-sensor rail using a local MCP23017 output and P-channel MOSFET
 - TBD62083APG-class driver for 12V loads
 - exposed perfboard LAB prototype
+- initial electronic-component order placed; inspect markings, dimensions and quantities on arrival
 
 ## Tentative
-- exact I²C ADC
 - RJ45 mechanical implementation and pinout
 - I²C pull-ups
-- v0.1 physical pump/fan count
-- direct 16 GPIO vs 2×8 matrix inside switch module
 - shared suction manifold
-- display/PIR choice
+- MAIN display choice between owned ILI9341 and GC9A01 modules
+- long-term DHT11/tank-HC-SR04 endpoint: direct Pi GPIO for bench versus local Pico-class acquisition
+- TM1637 maintenance-display adoption
 - mobile framework
 - smart-plug software integration path
 
 ## Unresolved decisions
-- v0.1 ADCの型番、入力レンジ、チャネル数、電源電圧
-- MCP23017とADCのI²Cアドレス割当
+- 実機バススキャンによるMCP23017・ADS1015候補アドレスの確定
 - BUS IN/BUS OUTのRJ45ピン配置、誤挿入対策、最大配線長
 - プルアップ抵抗値、配置、バス全体での個数
-- SWITCH v0.1を直接入力で作るか、2×8マトリクス実験まで含めるか
 - 12V負荷の実測起動電流に基づく電源容量と同時駆動制限
 - ポンプ配管の継手、チューブ材・内径、逆流・漏水対策
 - センサ異常、通信断、再起動時にAUTO制御を再開する条件
 - ローカルAPI/UIの認証・ネットワーク境界
+- ILI9341実物の型、寸法、端子表示とMAIN表示器の最終選定
 
 ## Consistency findings
 - 基準文書間で、Pi 4、I²C、電源分離、MCP23017、外付け12Vドライバ、市販スマートプラグの方針は一致している。
@@ -51,6 +54,8 @@ Date: `2026-08-15`
 
 ## Immediate milestone
 One vertical slice: Pi boot → one sensor → one physical switch → one 12V fan through I/O expander+driver → log → local API/UI.
+
+The next workstream is Raspberry Pi 4 bring-up: OS/SSH, repository checkout, Python environment, I²C enablement and baseline diagnostics. Do not connect pumps or 12V loads during initial Pi setup.
 
 ### v0.1 integration gates
 1. 部品到着前: モックHAL、状態モデル、ログ、API、AUTO/MANUAL/OFFの状態遷移を定義する。
