@@ -6,11 +6,14 @@ ctrl-panel/
 │   ├── 00_context/{chat-handoff.md,current-state.md}
 │   ├── architecture/{system-architecture.md,i2c-bus.md,module-boundaries.md}
 │   ├── decisions/ADR-0001-baseline-architecture.md
-│   ├── hardware/{bom.md,switch-module.md,analog-sensor-module.md,power-pump-module.md,plumbing.md,mechanical-layout.md}
-│   ├── software/{pi-software.md,mobile-app.md,data-model.md}
+│   ├── hardware/{bom.md,main-module.md,switch-module.md,analog-sensor-module.md,power-pump-module.md,plumbing.md,mechanical-layout.md,references/,evidence/}
+│   ├── software/{pi-software.md,pi-bring-up.md,mobile-app.md,data-model.md}
+│   ├── operations/{README.md,pi4-access.md}
 │   ├── design/design-directions.md
 │   ├── safety.md
 │   └── roadmap.md
 ├── hardware/{electrical,mechanical,plumbing,reference}/
+├── scripts/pi/{bootstrap.sh,diagnose.sh,ctrl-panel-boot-check.service}
+├── config/pi4-setup.example.txt
 ├── software/{pi,mobile}/
 └── tests/

@@ -1,6 +1,8 @@
 # BOM — v0.1/v1 Candidate
 Status: `INITIAL ORDER PLACED, VERIFY ON ARRIVAL`
 
+購入部品PDFから抽出した仕様、設計上の注意、原本名対応は[`references/parts-index.md`](references/parts-index.md)を参照する。
+
 | Category | Part | Qty target | Reference | Status |
 |---|---|---:|---|---|
 | 12V supply | M120200-A010JP 12V2A | 1 | 秋月 130364 https://akizukidenshi.com/catalog/g/g130364/ | Baseline |
@@ -20,6 +22,7 @@ Status: `INITIAL ORDER PLACED, VERIFY ON ARRIVAL`
 | Sensor terminal | 3P terminal block | 5 purchased | 秋月 108368 | Initial order |
 | Perfboard | double-sided through-hole universal board 5×7 | 5 purchased | 秋月 112977 | Verify actual hole grid on arrival |
 | Pin header | 1×40, 2.54mm | 1 purchased | 秋月 100167 | Initial order |
+| MAIN display | 1.69-inch TFT V1.1, ST7789V3, 240×280, 8-pin SPI breakout | 1 owned | exact seller/product TBD; physical photos + `docs/hardware/main-module.md` | Candidate; 3.3V-only bench wiring, verify VCC/BLK/current |
 | Smart plug | TP-Link Tapo P110M | 1 | external retail | Baseline candidate |
 | Tubing | soft tube around ID 6mm | TBD | external | Verify fit |
 | RJ45/CAT | LAN connector DIP kit; final panel/keystone connectors and short CAT cabling | 7 DIP kits purchased; final panel parts TBD | 秋月 105404 / external | Six ports for four-box daisy-chain plus one spare; NOT Ethernet |
@@ -40,6 +43,7 @@ Status: `INITIAL ORDER PLACED, VERIFY ON ARRIVAL`
 | P1 | MTP4835I3 soil power | VGS≈−3.3Vでの合計負荷電流、出力電圧、発熱、Hi-Z/reset時OFF |
 | P1 | 土壌水分センサ | 使用電圧時の出力範囲、ADC絶対最大定格との整合、実培地での乾湿校正 |
 | P1 | HC-SR04 | ECHOの実電圧と3.3Vへのレベル変換、湿気・結露を含む設置条件 |
+| P1 | MAIN ST7789V3 display | 購入元/正確な型番、キャリア基板のVCC範囲、3.3V時の総電流、BLK極性/入力電流、安定SPIクロック、取付穴寸法 |
 | P1 | RJ45/CAT | ピン配置、対の使い方、ケーブル長、総容量、プルアップ、コネクタ表示と誤接続対策 |
 | P1 | 配管 | WP310B-120口径の現物確認、チューブ適合、抜け止め、逆流、呼び水、漏れ試験 |
 | P2 | Tapo P110M | 採用地域/ファームウェアで利用できるローカル連携方式、通信断・再起動時挙動 |

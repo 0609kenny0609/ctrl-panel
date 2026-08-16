@@ -1,0 +1,13 @@
+[Unit]
+Description=CTRL/PANEL Raspberry Pi boot diagnostic
+After=network-online.target systemd-time-wait-sync.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/lib/ctrl-panel-pi-diagnose
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
+

@@ -1,5 +1,5 @@
 # Current State
-Status: `HARDWARE ORDERED / PI BRING-UP NEXT`
+Status: `HARDWARE ORDERED / PI BRING-UP COMPLETE`
 Date: `2026-08-16`
 
 ## Frozen enough to proceed
@@ -21,7 +21,7 @@ Date: `2026-08-16`
 - RJ45 mechanical implementation and pinout
 - I²C pull-ups
 - shared suction manifold
-- MAIN display choice between owned ILI9341 and GC9A01 modules
+- MAIN ST7789V3 1.69-inch 240×280 SPI display candidate; photographed header order is known, but carrier VCC range and BLK circuit remain to be bench-verified
 - long-term DHT11/tank-HC-SR04 endpoint: direct Pi GPIO for bench versus local Pico-class acquisition
 - TM1637 maintenance-display adoption
 - mobile framework
@@ -35,7 +35,7 @@ Date: `2026-08-16`
 - ポンプ配管の継手、チューブ材・内径、逆流・漏水対策
 - センサ異常、通信断、再起動時にAUTO制御を再開する条件
 - ローカルAPI/UIの認証・ネットワーク境界
-- ILI9341実物の型、寸法、端子表示とMAIN表示器の最終選定
+- ST7789V3表示モジュールの購入元/正確な型番、3.3V実機動作、消費電流、BLK端子特性と取付穴寸法の確定
 
 ## Consistency findings
 - 基準文書間で、Pi 4、I²C、電源分離、MCP23017、外付け12Vドライバ、市販スマートプラグの方針は一致している。
@@ -55,7 +55,10 @@ Date: `2026-08-16`
 ## Immediate milestone
 One vertical slice: Pi boot → one sensor → one physical switch → one 12V fan through I/O expander+driver → log → local API/UI.
 
-The next workstream is Raspberry Pi 4 bring-up: OS/SSH, repository checkout, Python environment, I²C enablement and baseline diagnostics. Do not connect pumps or 12V loads during initial Pi setup.
+Raspberry Pi 4 bring-up is complete: OS/SSH, Wi-Fi-only reboot, repository checkout,
+Python environment, I²C/SPI and boot diagnostics were verified. The next workstream is
+software mock/HAL preparation while parts are in transit. Do not connect pumps or 12V
+loads until their individual bench-verification gates are ready.
 
 ### v0.1 integration gates
 1. 部品到着前: モックHAL、状態モデル、ログ、API、AUTO/MANUAL/OFFの状態遷移を定義する。

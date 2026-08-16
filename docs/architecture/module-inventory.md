@@ -30,7 +30,7 @@ AC100V conductors never enter a DIY module. Separate Pi and 12V supplies share o
 
 ### Physical parts
 - Raspberry Pi 4 and appropriate USB-C power supply (owned).
-- One SPI TFT display: ILI9341 rectangular module or GC9A01 1.28-inch round 240×240 module (both owned; exact installed module selected after pin-label and dimensions check).
+- Current MAIN display candidate: photographed `1.69" TFT V1.1`, ST7789V3, 240×280, 8-pin SPI breakout. Use 3.3 V only until its exact carrier specification and BLK circuit are verified. See `docs/hardware/main-module.md`.
 - HC-SR04 ×1 facing the operator zone. It detects an object within a configured range; it does not identify a human.
 - OV2640 24-pin ESP32-CAM-family camera module (owned, 40mm / 68-degree variant) is not treated as a Raspberry Pi CSI camera. It remains inactive unless a compatible ESP32-CAM carrier/bridge is adopted.
 - TM1637 four-digit 0.36-inch white seven-segment module (owned) is an optional maintenance/status display, not required for v0.1 operation.
@@ -166,5 +166,5 @@ These are candidate assignments. Freeze them only after documenting MCP23017 A0�
 - Long-term DHT11 and tank HC-SR04 endpoint/timing strategy: direct Pi wiring for bench versus a local Pico-class acquisition node.
 - Panel-mount RJ45/keystone product, pinout, pull-up ownership and tested cable limit.
 - Exact POWER/PUMP output map and allowable simultaneous loads.
-- MAIN display choice between the owned ILI9341 rectangular module and GC9A01 round module after physical identification.
+- Exact seller/product reference, carrier VCC range and BLK electrical behavior for the ST7789V3 MAIN display candidate; freeze only after a 3.3 V bench test.
 - Whether the owned TM1637 module remains a bench diagnostic tool or becomes a local maintenance display.
