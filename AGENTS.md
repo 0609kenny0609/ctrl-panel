@@ -50,6 +50,20 @@ For any hardware change: requirement → signal/power path → voltage/current a
 
 Always consider motor startup current, inductive clamping, package thermal limits, default OFF behavior, wire/connector rating, pump dry-run, leaks.
 
+## Electrical / mechanical co-design
+Hardware is developed as a human–agent co-design loop spanning the physical parts, KiCad assembly model and Blender enclosure model. Do not design the board, panel and enclosure as independent artifacts.
+
+- KiCad is the source of truth for electrical connectivity, pin numbers, board/perfboard geometry, mounting-hole locations and component placement coordinates.
+- Blender Python + JSON under `cad/` is the source of truth for the printable enclosure, replaceable faceplate, board tray, fasteners, clearances and industrial-design details. See `docs/hardware/enclosure-cad.md`.
+- Potentiometers, toggle switches, displays, connectors, boards and other panel parts must use a shared part ID across the BOM, KiCad and CAD assets.
+- Prefer manufacturer STEP/WRL models and mechanical drawings. If unavailable, create a simplified clearance envelope from a manufacturer drawing; if that is unavailable, use caliper measurements from the owned physical part. Record the provenance and verification state. Do not present a photo-derived or guessed envelope as verified geometry.
+- Store reusable mechanical assets under `cad/parts/<part-id>/`, including source/provenance notes, verified dimensions and the model or deterministic generator. Keep downloaded licensing/redistribution limits in mind.
+- Use millimeters and document the origin, axes and panel datum for every exchanged board or component model. Component coordinates must be reproducible rather than aligned by eye.
+- Export or reconstruct the KiCad board/component assembly as a mechanical reference, then check it against the Blender enclosure for hole alignment, connector access, terminal and wire clearance, tool access, switch travel, nut/washer seating and assembly/removal paths.
+- Feed enclosure constraints back into KiCad placement and wiring before freezing either side. A visually successful render is not dimensional verification.
+- Before ordering a full enclosure, print or fabricate a thin hole-check panel and test it with the actual switches, potentiometers, displays and fasteners.
+- Any mismatch found during physical fit must update the measured-part record, KiCad placement where applicable, Blender parameters and assembly documentation together.
+
 ## Software workflow
 Separate: drivers → HAL → devices → automation → persistence → API/UI. Hardware register details must not leak into high-level automation logic.
 
