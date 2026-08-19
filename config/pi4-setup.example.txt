@@ -1,0 +1,22 @@
+# CTRL/PANEL Raspberry Pi 4 setup values
+#
+# This tracked file is an example only. Do not put real passwords here.
+# Copy the fields to `.local/pi4-setup.txt` and fill in that ignored file.
+
+PI4_HOSTNAME=ctrl-panel-pi4
+PI4_USERNAME=itk
+PI4_PASSWORD=<enter-the-password-used-in-raspberry-pi-imager>
+
+WIFI_SSID=<enter-wifi-name>
+WIFI_PASSWORD=<enter-wifi-password>
+WIFI_COUNTRY=JP
+
+TIMEZONE=Asia/Tokyo
+KEYBOARD_LAYOUT=jp
+
+SSH_AUTH=public-key
+SSH_PUBLIC_KEY_FILE=C:\Users\<windows-user>\.ssh\ctrl_panel_pi.pub
+SSH_ALIAS=ctrl-pi4
+
+PI4_REPOSITORY=https://github.com/0609kenny0609/ctrl-panel.git
+PI4_CHECKOUT_DIR=/home/itk/ctrl-panel

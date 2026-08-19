@@ -5,6 +5,8 @@ flowchart LR
     PI[Raspberry Pi 4]
     SW[MCP23017\nSWITCH]
     ADC[I2C ADC\nANALOG/SENSOR]
+    SIO[MCP23017\nANALOG/SENSOR DIGITAL]
+    SPWR[Pch MOSFET\nSOIL POWER]
     OUT[MCP23017\nPOWER]
     DRV[TBD62083APG x2]
     LOADS[12V Fans / Pumps]
@@ -12,6 +14,8 @@ flowchart LR
     LIGHT[100V Grow Light]
     PI <-->|I2C| SW
     PI <-->|I2C| ADC
+    PI <-->|I2C| SIO
+    SIO --> SPWR
     PI -->|I2C| OUT
     OUT --> DRV --> LOADS
     PI -->|Wi-Fi / supported local control| PLUG --> LIGHT

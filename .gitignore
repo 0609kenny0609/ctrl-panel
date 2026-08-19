@@ -1,0 +1,5 @@
+# Machine-local configuration and credentials
+.local/
+
+# Downloaded/rendered working files (source documents belong under docs/)
+tmp/

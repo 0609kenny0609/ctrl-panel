@@ -31,3 +31,10 @@ AC100V is never exposed on the DIY perfboard. The grow light is controlled throu
 5. `codex/KICKOFF_PROMPT_JA.md`
 
 Important decisions belong in the repository, not only in chat.
+
+## Operations
+
+- Pi初回構築と実施記録: `docs/software/pi-bring-up.md`
+- Piへの通常接続・IP探索・復旧: `docs/operations/pi4-access.md`
+- 再現可能なPi設定: `scripts/pi/`
+- machine-localな認証情報: `.local/`（Git対象外）

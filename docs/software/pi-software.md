@@ -5,6 +5,11 @@ High-level automation should call device interfaces (pump/fan/light), not raw GP
 
 First vertical slice: one switch, one sensor, one 12V load, one log record, one API status endpoint.
 
+Pi OS, SSH, Python, I2C, and reboot diagnostics are covered by
+[`pi-bring-up.md`](pi-bring-up.md). The 2026-08-16 physical execution results are
+recorded there. Routine connection and recovery commands are in
+[`../operations/pi4-access.md`](../operations/pi4-access.md).
+
 ## v0.1 responsibility split
 
 | Layer | Responsibility | Must not know |
