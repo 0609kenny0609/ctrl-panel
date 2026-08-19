@@ -1,0 +1,10 @@
+{
+  "name": "smoke-test",
+  "units": "mm",
+  "width": 60.0,
+  "height": 40.0,
+  "depth": 15.0,
+  "wall": 2.0,
+  "floor": 2.0,
+  "corner_radius": 3.0
+}
